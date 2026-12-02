@@ -6,7 +6,8 @@
   const serverIp = value("serverIp");
   const bedrockIp = value("bedrockIp");
   const bedrockPort = value("bedrockPort");
-  const discordInvite = value("discordInvite");
+  const discordInvite = value("discordInvite") || "https://discord.gg/rqeqaQvvKn";
+  document.querySelectorAll(".team-details").forEach((details) => { details.open = false; });
   const whitelistChannel = value("whitelistChannel");
 
   // Zentrale Termine: in site-config.js gepflegt; alle sichtbaren Daten und Countdown nutzen diese Werte.
@@ -165,8 +166,16 @@
     const steps = document.querySelectorAll(".steps li p");
     if (steps[1]) steps[1].textContent = `Schreib deinen Minecraft-Namen in den Whitelist-Kanal „${whitelistChannel}“.`;
     const note = document.querySelector(".small-note");
-    if (note && discordInvite) note.textContent = "Dein Name wird automatisch zur Whitelist hinzugefügt.";
-    else if (note) note.textContent = "Discord-Einladung folgt noch.";
+    if (note && discordInvite) {
+      note.textContent = "Dein Name wird automatisch zur Whitelist hinzugefügt. ";
+      const inviteLink = document.createElement("a");
+      inviteLink.className = "discord-link";
+      inviteLink.href = discordInvite;
+      inviteLink.target = "_blank";
+      inviteLink.rel = "noopener noreferrer";
+      inviteLink.textContent = "Jetzt Discord beitreten";
+      note.append(inviteLink);
+    }
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
