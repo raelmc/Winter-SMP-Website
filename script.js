@@ -11,9 +11,9 @@
   const whitelistChannel = value("whitelistChannel");
 
   // Zentrale Termine: in site-config.js gepflegt; alle sichtbaren Daten und Countdown nutzen diese Werte.
-  const startTime = new Date(value("serverStart") || "2026-12-18T20:00:00+01:00");
-  const diamondTime = new Date(value("diamondUnlock") || "2026-12-25T20:00:00+01:00");
-  const endTime = new Date(value("endUnlock") || "2027-01-02T20:00:00+01:00");
+  const startTime = new Date(value("serverStart") || "2027-01-08T16:00:00+01:00");
+  const diamondTime = new Date(value("diamondUnlock") || "2027-01-15T16:00:00+01:00");
+  const endTime = new Date(value("endUnlock") || "2027-01-22T16:00:00+01:00");
   const germanDate = (date, options) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", ...options }).format(date);
   setText("#home-start-date", `${new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "short", timeZone: "Europe/Berlin" }).format(startTime)} (${germanDate(startTime, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })})`);
   const startLongDateTime = `${germanDate(startTime, { day: "numeric", month: "long", year: "numeric" })}, ${germanDate(startTime, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" })} Uhr`;
@@ -28,7 +28,7 @@
     { question: "Ich kann dem Server nicht beitreten. Was kann ich tun?", answer: "Prüfe zuerst, ob du deinen Minecraft-Namen richtig in den Whitelist-Kanal geschrieben hast und die Serveradresse stimmt. Bei Bedrock brauchst du zusätzlich den angegebenen Port. Wenn es trotzdem nicht klappt, öffne ein Support-Ticket auf Discord und schick am besten die Fehlermeldung mit." },
     { question: "Kann ich auch später noch einsteigen?", answer: "Ja, du musst nicht direkt zum Start dabei sein. Trag einfach deinen Minecraft-Namen auf Discord für die Whitelist ein und steig ein, wenn du Zeit hast." },
     { question: "Warum werden die Rüstungsstufen nach und nach freigeschaltet?", answer: "Die gestaffelte Freischaltung sorgt für längeren Spielspaß. Außerdem können Spielerinnen und Spieler, die weniger Zeit haben, leichter mithalten." },
-    { question: "Ab wann darf ich Diamant- und Netherite-Rüstung tragen?", answer: "Zum Start ist Eisen die höchste erlaubte Rüstungsstufe. Ab dem 25. Dezember 2026 um 20:00 Uhr darfst du Diamantrüstung tragen. Der Endkampf findet am 2. Januar 2027 um 20:00 Uhr statt. Netherite kann erst nach dem Endkampf gecraftet werden. So verlierst du keine Netherite-Ausrüstung, falls du beim Endkampf von der End-Insel fällst und deine Ausrüstung verlierst." },
+    { question: "Ab wann darf ich Diamant- und Netherite-Rüstung tragen?", answer: "Diamantrüstung ist ab dem Serverstart am 8. Januar 2027 um 16:00 Uhr erlaubt. Netheritrüstung darf ab Beginn der dritten Stufe am 22. Januar 2027 um 16:00 Uhr getragen werden." },
     { question: "Muss ich beim End-Fight-Event dabei sein?", answer: "Nein, die Teilnahme ist freiwillig. Wenn du an dem Termin keine Zeit hast, kannst du trotzdem ganz normal weiterspielen." },
     { question: "Brauche ich Mods, um mitzuspielen?", answer: "Nein, Mods sind keine Pflicht. Die Mods aus der Liste für Java (PC) und das Modpack Rendarium sind aber ausdrücklich empfohlen." },
     { question: "Woher weiß ich, ob ein Mod oder eine Aktion im Spiel erlaubt ist?", answer: "Schau zuerst unter „Regeln“ in die Listen „Erlaubt“ und „Verboten“. Wenn du dir danach immer noch unsicher bist oder etwas unklar ist, frag auf Discord nach, bevor du den Mod benutzt oder die Aktion ausprobierst." },
